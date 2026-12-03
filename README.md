@@ -1,8 +1,10 @@
-# Long Tail
+# Project Proteus
 
-A clean Next.js starter for a Solana project in the [CoinGecko API × Superteam Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail).
+Project Proteus is a Solana project being developed for the [CoinGecko API × Superteam Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail).
 
-The product concept and hackathon track are still to be defined. CoinGecko data, Solana integrations, and wallet connections are not implemented yet.
+**Website:** [protesu.defitriangle.xyz](https://protesu.defitriangle.xyz)
+
+The repository currently contains a minimal Next.js starter. The product concept and hackathon track are still to be defined; CoinGecko data, Solana integrations, and wallet connections are not implemented yet.
 
 ## Development
 
@@ -36,5 +38,3 @@ Stack: Next.js App Router, React, TypeScript, and Tailwind CSS 4.
 The hackathon focuses on building on Solana using CoinGecko data. Consult the [official brief](https://superteam.fun/earn/hackathon/long-tail) for tracks, eligibility, and submission requirements before choosing the product scope.
 
 Keep API credentials in local environment files or deployment secrets. Never commit real credentials or expose private API keys through `NEXT_PUBLIC_` variables.
-
-The inherited Proteus component gallery, assets, demos, and gallery-specific dependencies have been removed. Git history is retained.
