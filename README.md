@@ -33,6 +33,13 @@ npm run start      # Serve the production build on port 3001
 
 Stack: Next.js App Router, React, TypeScript, and Tailwind CSS 4.
 
+## API findings
+
+See the [CoinGecko API findings](docs/coingecko-api-findings.md) for verified
+data fields, account quotas, pagination and historical limits, error cases,
+WebSocket documentation, and sanitized request evidence. This is a technical
+inventory for teammates, not a product proposal.
+
 ## Project context
 
 The hackathon focuses on building on Solana using CoinGecko data. Consult the [official brief](https://superteam.fun/earn/hackathon/long-tail) for tracks, eligibility, and submission requirements before choosing the product scope.

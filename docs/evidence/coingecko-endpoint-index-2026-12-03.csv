@@ -1,0 +1,108 @@
+api_group,family,endpoint,documented_access,observed_http_statuses,reference_url
+Coingecko,Price,/simple/price,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/simple-price
+Coingecko,Price,/simple/token_price/{id},Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/simple-token-price
+Coingecko,Search & ID Map,/search,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/search-data
+Coingecko,Search & ID Map,/coins/list,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/coins-list
+Coingecko,Search & ID Map,/asset_platforms,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/asset-platforms-list
+Coingecko,Search & ID Map,/token_lists/{asset_platform_id}/all.json,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/token-lists
+Coingecko,Search & ID Map,/simple/supported_vs_currencies,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/simple-supported-currencies
+Coingecko,Coins,/coins/markets,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/coins-markets
+Coingecko,Coins,/coins/{id},Paid / see endpoint reference,200,https://docs.coingecko.com/reference/coins-id
+Coingecko,Coins,/coins/{id}/contract/{contract_address},Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/coins-contract-address
+Coingecko,Coins,/coins/{id}/tickers,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/coins-id-tickers
+Coingecko,Coins,/coins/{id}/history,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/coins-id-history
+Coingecko,Coins,/coins/list/new,Analyst+,Not tested,https://docs.coingecko.com/reference/coins-list-new
+Coingecko,Coins,/coins/top_gainers_losers,Analyst+,Not tested,https://docs.coingecko.com/reference/coins-top-gainers-losers
+Coingecko,Coins,/coins/{id}/supply_breakdown,Analyst+,Not tested,https://docs.coingecko.com/reference/coins-id-supply-breakdown
+Coingecko,Coins,/coins/megafilter,Analyst+,Not tested,https://docs.coingecko.com/reference/coins-megafilter
+Coingecko,Coin Charts,/coins/{id}/market_chart,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/coins-id-market-chart
+Coingecko,Coin Charts,/coins/{id}/market_chart/range,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/coins-id-market-chart-range
+Coingecko,Coin Charts,/coins/{id}/contract/{contract_address}/market_chart,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/contract-address-market-chart
+Coingecko,Coin Charts,/coins/{id}/contract/{contract_address}/market_chart/range,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/contract-address-market-chart-range
+Coingecko,Coin Charts,/coins/{id}/ohlc,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/coins-id-ohlc
+Coingecko,Coin Charts,/coins/{id}/ohlc/range,Analyst+,Not tested,https://docs.coingecko.com/reference/coins-id-ohlc-range
+Coingecko,Coin Charts,/coins/{id}/circulating_supply_chart,Enterprise,401,https://docs.coingecko.com/reference/coins-id-circulating-supply-chart
+Coingecko,Coin Charts,/coins/{id}/circulating_supply_chart/range,Enterprise,Not tested,https://docs.coingecko.com/reference/coins-id-circulating-supply-chart-range
+Coingecko,Coin Charts,/coins/{id}/total_supply_chart,Enterprise,Not tested,https://docs.coingecko.com/reference/coins-id-total-supply-chart
+Coingecko,Coin Charts,/coins/{id}/total_supply_chart/range,Enterprise,Not tested,https://docs.coingecko.com/reference/coins-id-total-supply-chart-range
+Coingecko,Categories,/coins/categories/list,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/coins-categories-list
+Coingecko,Categories,/coins/categories,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/coins-categories
+Coingecko,RWA,/rwas/list,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/rwas-list
+Coingecko,RWA,/rwas/markets,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/rwas-markets
+Coingecko,RWA,/rwas/{id},Paid / see endpoint reference,200,https://docs.coingecko.com/reference/rwas-id
+Coingecko,RWA,/rwas/{id}/tickers,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/rwas-id-tickers
+Coingecko,RWA,/rwas/{id}/market_chart,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/rwas-id-market-chart
+Coingecko,RWA,/rwas/issuers/list,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/rwas-issuers-list
+Coingecko,RWA,/rwas/issuers/{id},Paid / see endpoint reference,200,https://docs.coingecko.com/reference/rwas-issuers-id
+Coingecko,Exchanges,/exchanges/list,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/exchanges-list
+Coingecko,Exchanges,/exchanges,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/exchanges
+Coingecko,Exchanges,/exchanges/{id},Paid / see endpoint reference,200,https://docs.coingecko.com/reference/exchanges-id
+Coingecko,Exchanges,/exchanges/{id}/tickers,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/exchanges-id-tickers
+Coingecko,Exchanges,/exchanges/{id}/volume_chart,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/exchanges-id-volume-chart
+Coingecko,Exchanges,/exchanges/{id}/volume_chart/range,Analyst+,Not tested,https://docs.coingecko.com/reference/exchanges-id-volume-chart-range
+Coingecko,Derivatives,/derivatives/exchanges/list,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/derivatives-exchanges-list
+Coingecko,Derivatives,/derivatives,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/derivatives-tickers
+Coingecko,Derivatives,/derivatives/underlyings/list,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/derivatives-underlyings-list
+Coingecko,Derivatives,/derivatives/underlyings,Analyst+,Not tested,https://docs.coingecko.com/reference/derivatives-underlyings
+Coingecko,Derivatives,/derivatives/exchanges,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/derivatives-exchanges
+Coingecko,Derivatives,/derivatives/exchanges/{id},Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/derivatives-exchanges-id
+Coingecko,Public Treasury,/entities/list,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/entities-list
+Coingecko,Public Treasury,/{entity}/public_treasury/{coin_id},Paid / see endpoint reference,200,https://docs.coingecko.com/reference/companies-public-treasury
+Coingecko,Public Treasury,/public_treasury/{entity_id},Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/public-treasury-entity
+Coingecko,Public Treasury,/public_treasury/{entity_id}/{coin_id}/holding_chart,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/public-treasury-entity-chart
+Coingecko,Public Treasury,/public_treasury/{entity_id}/transaction_history,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/public-treasury-transaction-history
+Coingecko,NFTs,/nfts/list,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/nfts-list
+Coingecko,NFTs,/nfts/{id},Paid / see endpoint reference,200,https://docs.coingecko.com/reference/nfts-id
+Coingecko,NFTs,/nfts/{asset_platform_id}/contract/{contract_address},Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/nfts-contract-address
+Coingecko,NFTs,/nfts/markets,Analyst+,200,https://docs.coingecko.com/reference/nfts-markets
+Coingecko,NFTs,/nfts/{id}/market_chart,Analyst+,Not tested,https://docs.coingecko.com/reference/nfts-id-market-chart
+Coingecko,NFTs,/nfts/{asset_platform_id}/contract/{contract_address}/market_chart,Analyst+,Not tested,https://docs.coingecko.com/reference/nfts-contract-address-market-chart
+Coingecko,NFTs,/nfts/{id}/tickers,Analyst+,Not tested,https://docs.coingecko.com/reference/nfts-id-tickers
+Coingecko,Trending,/search/trending,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/trending-search
+Coingecko,News & Insights,/news,Analyst+,200,https://docs.coingecko.com/reference/news
+Coingecko,News & Insights,/insights,Analyst+,200,https://docs.coingecko.com/reference/insights
+Coingecko,Global,/global,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/crypto-global
+Coingecko,Global,/global/decentralized_finance_defi,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/global-defi
+Coingecko,Global,/global/market_cap_chart,Analyst+,Not tested,https://docs.coingecko.com/reference/global-market-cap-chart
+Coingecko,Global,/global/fear_and_greed_chart,Analyst+,Not tested,https://docs.coingecko.com/reference/global-fear-and-greed-chart
+Coingecko,Utility,/exchange_rates,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/exchange-rates
+Coingecko,Utility,/ping,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/ping-server
+Coingecko,Utility,/key,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/api-usage
+Onchain,Price,/onchain/simple/networks/{network}/token_price/{addresses},Paid / see endpoint reference,200,https://docs.coingecko.com/reference/onchain-simple-price
+Onchain,Price,/onchain/simple/token_price/multi,Enterprise,Not tested,https://docs.coingecko.com/reference/onchain-simple-price-multi
+Onchain,Search & ID Map,/onchain/search/pools,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/search-pools
+Onchain,Search & ID Map,/onchain/networks,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/networks-list
+Onchain,Search & ID Map,/onchain/networks/{network}/dexes,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/dexes-list
+Onchain,Pools,/onchain/networks/{network}/pools/{address},Paid / see endpoint reference,200,https://docs.coingecko.com/reference/pool-address
+Onchain,Pools,/onchain/networks/{network}/pools/multi/{addresses},Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/pools-addresses
+Onchain,Pools,/onchain/networks/{network}/pools/{pool_address}/info,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/pool-token-info-contract-address
+Onchain,Pools,/onchain/networks/{network}/pools,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/top-pools-network
+Onchain,Pools,/onchain/networks/{network}/dexes/{dex}/pools,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/top-pools-dex
+Onchain,Pools,/onchain/networks/{network}/tokens/{token_address}/pools,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/top-pools-contract-address
+Onchain,Pools,/onchain/pools/megafilter,Analyst+,200,https://docs.coingecko.com/reference/pools-megafilter
+Onchain,New & Trending Pools,/onchain/networks/new_pools,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/latest-pools-list
+Onchain,New & Trending Pools,/onchain/networks/{network}/new_pools,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/latest-pools-network
+Onchain,New & Trending Pools,/onchain/networks/trending_pools,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/trending-pools-list
+Onchain,New & Trending Pools,/onchain/networks/{network}/trending_pools,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/trending-pools-network
+Onchain,New & Trending Pools,/onchain/pools/trending_search,Analyst+,Not tested,https://docs.coingecko.com/reference/trending-search-pools
+Onchain,Tokens,/onchain/networks/{network}/tokens/{address},Paid / see endpoint reference,200,https://docs.coingecko.com/reference/token-data-contract-address
+Onchain,Tokens,/onchain/networks/{network}/tokens/multi/{addresses},Paid / see endpoint reference,200,https://docs.coingecko.com/reference/tokens-data-contract-addresses
+Onchain,Tokens,/onchain/tokens/multi,Enterprise,Not tested,https://docs.coingecko.com/reference/tokens-data-contract-addresses-multi
+Onchain,Tokens,/onchain/networks/{network}/tokens/{address}/info,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/token-info-contract-address
+Onchain,Tokens,/onchain/tokens/info_recently_updated,Paid / see endpoint reference,Not tested,https://docs.coingecko.com/reference/tokens-info-recent-updated
+Onchain,Charts,/onchain/networks/{network}/pools/{pool_address}/ohlcv/{timeframe},Paid / see endpoint reference,200,https://docs.coingecko.com/reference/pool-ohlcv-contract-address
+Onchain,Charts,/onchain/networks/{network}/tokens/{token_address}/ohlcv/{timeframe},Analyst+,200,https://docs.coingecko.com/reference/token-ohlcv-token-address
+Onchain,Trades & Liquidity Events,/onchain/networks/{network}/pools/{pool_address}/trades,Paid / see endpoint reference,200,https://docs.coingecko.com/reference/pool-trades-contract-address
+Onchain,Trades & Liquidity Events,/onchain/networks/{network}/pools/{pool_address}/trades/range,Analyst+,Not tested,https://docs.coingecko.com/reference/pool-trades-contract-address-range
+Onchain,Trades & Liquidity Events,/onchain/networks/{network}/pools/{pool_address}/liquidity_events,Analyst+,"200,400",https://docs.coingecko.com/reference/pool-liquidity-events-contract-address
+Onchain,Trades & Liquidity Events,/onchain/networks/{network}/tokens/{token_address}/trades,Analyst+,200,https://docs.coingecko.com/reference/token-trades-contract-address
+Onchain,Trades & Liquidity Events,/onchain/networks/{network}/tokens/{token_address}/trades/range,Analyst+,Not tested,https://docs.coingecko.com/reference/token-trades-contract-address-range
+Onchain,Trades & Liquidity Events,/onchain/networks/{network}/tokens/{token_address}/top_traders,Analyst+,"200,404",https://docs.coingecko.com/reference/top-token-traders-token-address
+Onchain,Wallets,/onchain/wallets/{address}/balances,Analyst+,200,https://docs.coingecko.com/reference/wallet-token-balances
+Onchain,Wallets,/onchain/networks/{network}/wallets/{address}/transfers,Analyst+,200,https://docs.coingecko.com/reference/wallet-token-transfers
+Onchain,Wallets,/onchain/networks/{network}/wallets/{address}/trades,Analyst+,200,https://docs.coingecko.com/reference/wallet-trades
+Onchain,Wallets,/onchain/wallets/{address}/pnl,Analyst+,200,https://docs.coingecko.com/reference/wallet-pnl
+Onchain,Holders,/onchain/networks/{network}/tokens/{address}/top_holders,Analyst+,200,https://docs.coingecko.com/reference/top-token-holders-token-address
+Onchain,Holders,/onchain/networks/{network}/tokens/{token_address}/holders_chart,Analyst+,"200,400",https://docs.coingecko.com/reference/token-holders-chart-token-address
+Onchain,Categories,/onchain/categories,Analyst+,Not tested,https://docs.coingecko.com/reference/categories-list
+Onchain,Categories,/onchain/categories/{category_id}/pools,Analyst+,Not tested,https://docs.coingecko.com/reference/pools-category
