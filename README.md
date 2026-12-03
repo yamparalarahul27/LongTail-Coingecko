@@ -43,7 +43,7 @@ If Turbopack cannot bind its worker port in a restricted environment, use
 ## Working workflow
 
 1. Add a token mint, select one returned pool, and set reserve/price thresholds.
-2. Collect a baseline. Configure the scheduler below for background collection.
+2. Collect a baseline. Start the local runner below for background collection.
 3. Consecutive observations can open a case. Assign an owner and review saved
    before/after evidence, source paths, HTTP status, and retrieval timestamps.
 4. Connect your assistant under **Connect AI**. It can investigate and save findings.
@@ -177,18 +177,42 @@ browser exactly. Production cookies are Secure and HttpOnly. Members share a sin
 workspace; this is a private pilot, not multi-tenant SaaS. Each deployment needs its
 own database. Operator membership can be removed by the owner, revoking sessions.
 
-Configure a scheduler to call `GET /api/cron` every 15 minutes with
-`Authorization: Bearer <CRON_SECRET>`. No scheduler is silently installed by this
-repository. A portable one-shot helper is provided:
+For local collection, leave the app server running and start the separate runner:
 
 ```bash
+npm run monitor:watch
+# From another terminal:
+npm run monitor:stop
+# Or perform one cycle:
 npm run monitor
-# Example system cron, using the actual Node/npm paths for your environment:
-# */15 * * * * cd /path/to/Proteus && /path/to/npm run monitor
 ```
 
-The collector skips recent snapshots and takes a 90-second project lease to avoid
-overlapping calls. Manual refresh is limited to once per minute per project.
+The runner checks immediately, then every 15 minutes from completion. It works
+without a browser or AI session, but the computer must be awake and the app server
+must remain running. It is not installed as an OS startup service. Ctrl+C or the
+stop command finishes the current request, records a stopped heartbeat, and removes
+its lock. A stale lock from a crashed process is removed on the next start attempt;
+rerun the start command after that message. Logs go to the terminal; the initial
+local pilot was started with output in `.data/monitor.log`.
+
+The Projects and Workspace views show runner liveness, next check, last collection
+counts and failures. Heartbeats update every 30 seconds; a heartbeat older than
+90 seconds is labeled not responding. The UI refreshes visible workspace data
+once a minute, so liveness changes can take up to another minute to appear.
+Existing databases gain this optional state automatically on first heartbeat.
+
+A local lock prevents duplicate processes; a database lease prevents overlapping
+collection cycles from other runners or schedulers. Temporary HTTP/server failures
+are retried within one minute; failed project checks retain previous evidence and
+are retried on the next normal cycle. Missing or invalid credentials stop the runner.
+No rapid catch-up cycles run after sleep. A shorter `--interval-seconds=N` is
+available for isolated tests; it does not bypass the provider collection cooldown.
+
+For external scheduling, call `GET /api/cron` every 15 minutes with
+`Authorization: Bearer <CRON_SECRET>`. This records cycle results but does not claim
+a local runner is alive. The portable one-shot `npm run monitor` uses this endpoint.
+No external scheduler is provisioned by this repository.
+
 Three projects × two calls × 96 checks/day ≈ **17,280 REST calls per 30 days**,
 before onboarding, investigation, retries, and inspector/stream usage.
 
@@ -209,7 +233,7 @@ project-scoped agent tools, investigation notes, report review/publication, and
 scheduler support. The earlier Token Edge UI contributes visual foundations; the
 operations workflow is new. No fabricated observations are seeded into the app.
 
-Remaining submission work: configure and verify hosting/Postgres/scheduler, run a real
+Remaining submission work: configure and verify hosting/Postgres/external scheduling, run a real
 Claude Code session, collect pilot feedback, capture two to four final
 screenshots, record the three-minute demo, and submit before **15 December 2026,
 23:59 UTC (16 December, 05:29 IST)**.

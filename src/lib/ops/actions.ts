@@ -71,6 +71,7 @@ export async function workspace(actor: Actor): Promise<Workspace> {
   requireHuman(actor);
   const s = await readState();
   return {
+    monitoring: s.monitoring,
     member: actor,
     members: s.members.map(({ id, name, role }) => ({ id, name, role })),
     agents:

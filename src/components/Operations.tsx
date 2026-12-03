@@ -21,6 +21,8 @@ import { WarningCircleIcon } from "@phosphor-icons/react/dist/csr/WarningCircle"
 import { SignOutIcon } from "@phosphor-icons/react/dist/csr/SignOut";
 import type { Case, Project, Report, Workspace } from "@/lib/ops/types";
 import { percent } from "@/lib/ops/rules";
+import { monitoringStatus } from "@/lib/ops/monitoring-status";
+import type { Monitoring } from "@/lib/ops/types";
 type Tab = "projects" | "inbox" | "reports" | "agents" | "settings";
 const money = (v: number | null | undefined) =>
   v == null
@@ -346,6 +348,7 @@ export function Operations() {
                   </span>
                   <span>15-minute collection interval</span>
                 </div>
+                <MonitoringState monitoring={data.monitoring} now={now} />
                 {!data.projects.length ? (
                   <Empty>
                     <SquaresFourIcon size={28} />
@@ -444,8 +447,8 @@ export function Operations() {
                 <p className="ops-footnote">
                   Rules compare adjacent snapshots no more than one hour apart.
                   A drop in USD reserve value does not establish a liquidity
-                  withdrawal. Collection runs only when a scheduler is
-                  configured.
+                  withdrawal. Collection runs while the local runner or a
+                  configured scheduler is active.
                 </p>
               </>
             )}
@@ -844,6 +847,13 @@ export function Operations() {
                 </div>
                 <div className="ops-card">
                   <h2>Monitoring</h2>
+                  <MonitoringState monitoring={data.monitoring} now={now} />
+                  <p>
+                    Start the local runner in a separate terminal. It keeps
+                    collecting with the browser closed while this app server and
+                    your computer remain running.
+                  </p>
+                  <pre>npm run monitor:watch{`\n`}npm run monitor:stop</pre>
                   <p>
                     Configure your scheduler to call <code>GET /api/cron</code>{" "}
                     every 15 minutes with{" "}
@@ -1295,6 +1305,49 @@ function ReportDetail({
       <button className="quiet-button ops-download" onClick={download}>
         Export Markdown
       </button>
+    </section>
+  );
+}
+
+function MonitoringState({
+  monitoring,
+  now,
+}: {
+  monitoring?: Monitoring;
+  now: number;
+}) {
+  const status = monitoringStatus(monitoring, now);
+  const runner = monitoring?.runner;
+  const cycle = monitoring?.lastCycle;
+  return (
+    <section
+      className={`ops-monitoring ops-monitoring-${status.tone}`}
+      aria-label="Collection status"
+    >
+      <div>
+        <span
+          className={`status-dot ${status.tone === "ok" ? "" : "pending-dot"}`}
+        />
+        <strong>{status.label}</strong>
+        {runner?.state === "running" && (
+          <span className="ops-muted">Next check {date(runner.nextRunAt)}</span>
+        )}
+      </div>
+      {cycle ? (
+        <p>
+          Last cycle {date(cycle.finishedAt)} · {cycle.collected} collected ·{" "}
+          {cycle.skipped} recent · {cycle.failed} failed
+          {cycle.busy ? ` · ${cycle.busy} busy` : ""}
+        </p>
+      ) : (
+        <p>No background collection cycle recorded.</p>
+      )}
+      {runner?.error && <p className="ops-error">{runner.error}</p>}
+      {cycle && cycle.failed > 0 && (
+        <p className="ops-warning">
+          Previous successful evidence is retained for failed checks.
+        </p>
+      )}
     </section>
   );
 }

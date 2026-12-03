@@ -1,10 +1,10 @@
 import { timingSafeEqual } from "node:crypto";
-import { collectProject } from "@/lib/ops/monitor";
-import { readState } from "@/lib/ops/store";
+import { heartbeat, runCollectionCycle } from "@/lib/ops/scheduler";
+import { errorResponse, HttpError } from "@/lib/ops/auth";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
-export async function GET(request: Request) {
+export const maxDuration = 120;
+function authorize(request: Request) {
   const expected = process.env.CRON_SECRET;
   const received = request.headers
     .get("authorization")
@@ -12,30 +12,32 @@ export async function GET(request: Request) {
   if (
     !expected ||
     !received ||
-    expected.length !== received.length ||
+    Buffer.byteLength(expected) !== Buffer.byteLength(received) ||
     !timingSafeEqual(Buffer.from(expected), Buffer.from(received))
   )
-    return Response.json({ error: "Unauthorized" }, { status: 401 });
-  const state = await readState();
-  const results = [];
-  for (const p of state.projects) {
-    if (p.checkedAt && Date.now() - Date.parse(p.checkedAt) < 14 * 60_000) {
-      results.push({ projectId: p.id, status: "recent" });
-      continue;
-    }
-    try {
-      await collectProject(
-        { id: "scheduler", name: "Scheduler", role: "owner" },
-        p.id,
-        true,
-      );
-      results.push({ projectId: p.id, status: "collected" });
-    } catch {
-      results.push({ projectId: p.id, status: "failed_or_busy" });
-    }
+    throw new HttpError(401, "Unauthorized");
+}
+export async function GET(request: Request) {
+  try {
+    authorize(request);
+    return Response.json(await runCollectionCycle(), {
+      headers: { "Cache-Control": "no-store" },
+    });
+  } catch (error) {
+    return errorResponse(error);
   }
-  return Response.json(
-    { results },
-    { headers: { "Cache-Control": "no-store" } },
-  );
+}
+export async function POST(request: Request) {
+  try {
+    authorize(request);
+    const raw = await request.text();
+    if (raw.length > 2000) throw new HttpError(413, "Heartbeat too large.");
+    await heartbeat(JSON.parse(raw));
+    return Response.json(
+      { ok: true },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch (error) {
+    return errorResponse(error);
+  }
 }

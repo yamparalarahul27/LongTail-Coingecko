@@ -74,6 +74,7 @@ export type AgentKey = {
   createdAt: string;
 };
 export type State = {
+  monitoring?: Monitoring;
   members: Member[];
   sessions: { hash: string; memberId: string; expires: number }[];
   agents: AgentKey[];
@@ -91,6 +92,7 @@ export type Actor = {
   projectIds?: string[];
 };
 export type Workspace = {
+  monitoring?: Monitoring;
   member: Actor;
   members: Pick<Member, "id" | "name" | "role">[];
   agents: Omit<AgentKey, "hash">[];
@@ -100,4 +102,25 @@ export type Workspace = {
   reports: Report[];
   audit: State["audit"];
   storage: string;
+};
+
+export type Monitoring = {
+  runner?: {
+    id: string;
+    state: "running" | "stopped";
+    heartbeatAt: string;
+    nextRunAt: string;
+    intervalMs: number;
+    error?: string;
+  };
+  lease?: { id: string; until: number };
+  lastCycle?: {
+    id: string;
+    startedAt: string;
+    finishedAt: string;
+    collected: number;
+    skipped: number;
+    failed: number;
+    busy: number;
+  };
 };

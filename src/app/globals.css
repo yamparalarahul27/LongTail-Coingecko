@@ -253,3 +253,11 @@ th { font-size: var(--text-base); color: #718196; }
 .published-report footer { border-top:1px solid var(--border); padding-top:20px; color:var(--muted); }
 @media(max-width:1050px) { .ops-layout { grid-template-columns:200px minmax(0,1fr); } .ops-main { padding:24px 20px; } .ops-split { grid-template-columns:1fr; } }
 @media(max-width:700px) { .ops-layout { display:block; } .ops-nav { padding:10px 12px; border-right:0; border-bottom:1px solid var(--border); gap:10px; } .ops-workspace-name,.ops-nav-bottom { display:none; } .ops-nav nav { flex-direction:row; overflow:auto; gap:4px; } .ops-nav nav button { white-space:nowrap; flex-shrink:0; padding:8px 10px; } .ops-nav nav button svg { width:17px; } .ops-main { padding:22px 14px; } .ops-shell .ops-header { padding:0 16px; } .ops-page-title { align-items:flex-start; flex-wrap:wrap; margin-bottom:20px; } .ops-page-title h1 { font-size:18px; } .ops-page-title .ops-actions { width:100%; } .ops-summary { gap:12px 20px; } .ops-card { padding:16px; } .ops-form-grid { grid-template-columns:1fr; } .ops-shell input,.ops-shell select,.ops-shell textarea { font-size:16px; } .ops-evidence { grid-template-columns:1fr; } .ops-evidence > div { display:grid; grid-template-columns:1fr 1fr; } .ops-evidence time { grid-column:1/-1; } .ops-inline-form { align-items:stretch; } .ops-inline-form > input,.ops-inline-form > select { width:100%; } .ops-audit { align-items:start; flex-direction:column; gap:4px; } .published-report { margin:16px; padding:20px; } }
+.ops-monitoring { border:1px solid var(--border); background:#f8fafc; border-radius:5px; padding:13px 16px; margin:0 0 18px; }
+.ops-monitoring > div { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ops-monitoring strong { font-weight:500; }
+.ops-monitoring p { color:var(--muted); margin:7px 0 0; font-size:14px; }
+.ops-monitoring .ops-error { color:#a13632; }
+.ops-monitoring-ok { background:#f2f9f6; border-color:#d4e7df; }
+.ops-monitoring-warning { background:#fffbf2; border-color:#e9dfc8; }
+.ops-monitoring-muted .status-dot { background:#9aa6b5; }

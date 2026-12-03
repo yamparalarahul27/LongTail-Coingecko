@@ -194,3 +194,75 @@ test("agent credentials are revocable and browser origins are checked", async ()
   assert.equal(passwordMatches("wrong", encoded), false);
 });
 test.after(() => rmSync(dir, { recursive: true, force: true }));
+
+test("failed provider collection retains successful evidence and releases its lease", async () => {
+  const { collectProject } = await import("../src/lib/ops/monitor");
+  const original = globalThis.fetch;
+  const key = process.env.COINGECKO_API_KEY;
+  process.env.COINGECKO_API_KEY = "test-provider-key";
+  globalThis.fetch = async () =>
+    new Response(JSON.stringify({ error: "Test provider unavailable" }), {
+      status: 503,
+    });
+  try {
+    const previous = (await readState()).observations;
+    await mutate((s) => {
+      const p = s.projects.find((p) => p.id === project.id)!;
+      p.checkedAt = new Date(Date.now() - 20 * 60000).toISOString();
+    });
+    const checkedAt = (await readState()).projects[0].checkedAt;
+    await assert.rejects(collectProject(owner, project.id, true));
+    const state = await readState();
+    assert.deepEqual(state.observations, previous);
+    assert.equal(state.projects[0].checkedAt, checkedAt);
+    assert.equal(state.projects[0].leaseUntil, undefined);
+    assert.ok(state.projects[0].error);
+  } finally {
+    globalThis.fetch = original;
+    if (key === undefined) delete process.env.COINGECKO_API_KEY;
+    else process.env.COINGECKO_API_KEY = key;
+  }
+});
+test("runner liveness uses heartbeat age and a stopped process cannot appear active", async () => {
+  const { monitoringStatus } = await import("../src/lib/ops/monitoring-status");
+  const now = Date.now();
+  const runner = {
+    id: crypto.randomUUID(),
+    state: "running" as const,
+    heartbeatAt: new Date(now).toISOString(),
+    nextRunAt: new Date(now + 900000).toISOString(),
+    intervalMs: 900000,
+  };
+  assert.equal(monitoringStatus({ runner }, now).tone, "ok");
+  assert.equal(monitoringStatus({ runner }, now + 91000).tone, "warning");
+  assert.equal(
+    monitoringStatus({ runner: { ...runner, state: "stopped" } }, now).label,
+    "Local runner stopped",
+  );
+});
+test("heartbeat ownership and cycle leases reject competing runners", async () => {
+  const { heartbeat, runCollectionCycle } =
+    await import("../src/lib/ops/scheduler");
+  const runner = {
+    id: crypto.randomUUID(),
+    state: "running",
+    nextRunAt: new Date(Date.now() + 900000).toISOString(),
+    intervalMs: 900000,
+  };
+  await heartbeat(runner);
+  await assert.rejects(
+    heartbeat({ ...runner, id: crypto.randomUUID() }),
+    (e: unknown) => e instanceof HttpError && e.status === 409,
+  );
+  await mutate((s) => {
+    s.monitoring!.lease = {
+      id: crypto.randomUUID(),
+      until: Date.now() + 60000,
+    };
+  });
+  await assert.rejects(
+    runCollectionCycle(),
+    (e: unknown) => e instanceof HttpError && e.status === 409,
+  );
+  await heartbeat({ ...runner, state: "stopped" });
+});
