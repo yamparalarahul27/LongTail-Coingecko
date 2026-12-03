@@ -1,3 +1,2 @@
-import { DataExplorer } from "@/components/DataExplorer";
-
-export default function Home() { return <DataExplorer />; }
+import { Operations } from "@/components/Operations";
+export default function Home() { return <Operations />; }

@@ -1,87 +1,192 @@
 # Project Proteus
 
-Project Proteus is a Solana project being developed for the [CoinGecko API × Superteam Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail).
+Proteus is a Solana market-operations workspace for small teams. Monitor selected
+token pools, investigate changes from your own Claude Code or Codex, and publish
+reports after human review. Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail).
 
-**Website:** [protesu.defitriangle.xyz](https://protesu.defitriangle.xyz)
+**Intended domain:** [protesu.defitriangle.xyz](https://protesu.defitriangle.xyz).
+This repository does not establish that the domain is deployed.
 
-The repository currently contains a compact CoinGecko data explorer. Inspect
-REST snapshots and actual WebSocket payloads for one Solana asset, with field
-names, values, types, timestamps, and raw JSON. The product scope remains open.
+## Run locally
 
-## Development
-
-Requires Node.js 20.9 or newer and npm.
+Requires **Node.js 22.17+** (including `node:sqlite`) and npm.
 
 ```bash
 npm ci
 cp .env.example .env.local
-# Set COINGECKO_API_KEY in .env.local, then:
-npm run dev
+# Fill COINGECKO_API_KEY, a unique PROTEUS_OWNER_PASSWORD (12+ characters),
+# PROTEUS_ORIGIN and a random CRON_SECRET. Never commit these values.
+npm run dev -- --hostname 127.0.0.1
 ```
 
-Open [localhost:3001](http://localhost:3001).
+Open [127.0.0.1:3001](http://127.0.0.1:3001). Sign in as **Owner** with your
+configured password. The password initializes the owner only on an empty database;
+changing the environment later does not reset an existing account. Use Workspace
+→ Your account to change a password; this revokes that user's sessions. The pilot
+has no email delivery or self-service account recovery.
+
+Local storage is `.data/proteus.sqlite`, ignored by Git. It persists across restarts
+and contains private workspace context. Keep it and backups on protected, encrypted
+disk. The database is not automatically copied to a hosted deployment.
 
 ```bash
-npm run lint       # ESLint
-npm run typecheck  # Generate Next.js route types and check TypeScript
-npm run build      # Production build
-npm run start      # Serve the production build on port 3001
+npm test              # Isolated rule, storage and permission tests; no paid API calls
+npm run lint
+npm run typecheck
+npm run build
+npm run start
 ```
 
-## Structure
+If Turbopack cannot bind its worker port in a restricted environment, use
+`npm run build -- --webpack`. Production compilation was verified with Webpack.
 
-- `src/app/page.tsx` — data explorer
-- `src/app/layout.tsx` — root layout and project metadata
-- `src/components/DataExplorer.tsx` — asset selection, dense tables and stream controls
-- `src/app/api/coingecko/` — server-side REST requests and WebSocket-to-SSE bridge
-- `src/lib/explorer.ts` — field inspection and documented channel mappings
-- `src/app/globals.css` — Token Edge light palette and compact typography
-- `.github/workflows/ci.yml` — lint, typecheck, and production build checks
+## Working workflow
 
-Stack: Next.js App Router, React, TypeScript, and Tailwind CSS 4.
+1. Add a token mint, select one returned pool, and set reserve/price thresholds.
+2. Collect a baseline. Configure the scheduler below for background collection.
+3. Consecutive observations can open a case. Assign an owner and review saved
+   before/after evidence, source paths, HTTP status, and retrieval timestamps.
+4. Connect your assistant under **Connect AI**. It can investigate and save findings.
+5. Draft a seven-day review, edit the context, then **Approve and publish**.
+   Published reports have a public URL; drafts, case notes and member lists remain
+   private. Reports preserve their first/latest source evidence. Publication is
+   immutable: make a new report to correct a published version.
 
-## Explorer
+The compact light UI retains the Token Edge palette, Geist Sans, Geist Mono and
+Geist Pixel Square wordmark, Phosphor icons, and a 14px minimum font size. The
+original REST/WebSocket inspector remains at `/explorer`, behind sign-in.
 
-- Choose SOL, USDC, BUMP, or paste a Solana mint address. These are sample assets,
-  not endorsements. Each load requests up to eight REST endpoints; refresh is manual.
-- Inspect token markets, metadata, pools, holders, holder history, traders,
-  candles, and trades. Source failures, null values, and empty arrays stay visible.
-  Pool and wallet coverage can vary; this explorer does not connect a wallet.
-- The WebSocket view supports C1, G1, G2, G3 and G5. Select a pool for pool channels,
-  then connect. C1 needs the asset's CoinGecko coin ID. G3 follows the selected
-  asset's side; G2 and G5 report the pool's base-token perspective.
-- The API key stays on the server. The browser receives payloads through a
-  same-origin SSE connection. Pause, channel/asset changes, navigation, and hiding
-  the tab close the upstream stream. Each session is bounded to two minutes or
-  100 market updates. Reconnect explicitly to continue; streaming consumes credits.
-- Documented WebSocket fields are shown before connecting, with pending values.
-  Received fields come from real payloads; there are no fabricated fallback values.
-  Paused values are retained and labelled as a snapshot. JSON preserves the
-  original response values; the table formats numbers for readability.
+## How CoinGecko API is used
 
-The light palette, geometric logo, and pixel wordmark font were recovered from
-the [pre-dark-theme Token Edge source](https://github.com/yamparalarahul27/CIDS/commit/789f3ef).
-Typography uses Geist Sans for UI, Geist Mono for data, and Geist Pixel Square
-for the wordmark. The interface uses a 4px spacing basis, fine borders, compact
-rows, a 14px minimum text size (including metadata) and an 18px asset heading.
-Controls use Phosphor icons with consistent regular weight and 40px minimum
-button heights; the mint input uses 16px text on mobile.
+- Onboarding: Solana token pools and token relationships identify the token and
+  available pools. Pool selection is explicit, not inferred from the first result.
+- Collection: token market data plus the selected pool, two REST requests per check.
+  Saved metrics include reference price, pool reserve value, 24h volume and buy/sell
+  counts when populated. Nulls remain null.
+- Investigation: bounded recent pool trades and OHLCV, two calls on demand,
+  limited to once per minute per project. These are samples, not complete ledgers.
+- Inspector: existing REST payload explorer and C1/G1/G2/G3/G5 WebSocket channels.
+  Streams run only on explicit connection and have time/update limits.
+- Provider keys stay server-side. Public views and exports credit CoinGecko.
 
-The stream route requires a Node.js runtime with outbound WebSocket support and
-an HTTP host that supports streaming responses for the configured duration.
-This change does not deploy the app or configure hosting secrets. The API
-findings document below records the earlier survey; this explorer additionally
-verified all five WebSocket channels live on 3 December 2026.
+Rules compare the **same selected pool** and adjacent successful snapshots no more
+than one hour apart. Reserve rules trigger on percentage declines; price rules on
+absolute percentage movement. At most one unresolved case per project/rule is open.
+Failed collection retains prior evidence and surfaces an error. Missing metrics do
+not become zero; stale snapshots are labeled. Provider retrieval time is not a
+promise that the upstream data is current.
 
-## API findings
+USD pool reserve changes can reflect prices and swaps as well as liquidity changes.
+Proteus does not certify withdrawals, wallet identity, market-maker obligations,
+security, or sellability. Rolling 24-hour activity windows are never added together.
+A report clearly describes observed coverage; starting today does not give a full
+week of historical monitoring.
 
-See the [CoinGecko API findings](docs/coingecko-api-findings.md) for verified
-data fields, account quotas, pagination and historical limits, error cases,
-WebSocket documentation, and sanitized request evidence. This is a technical
-inventory for teammates, not a product proposal.
+See [verified API findings](docs/coingecko-api-findings.md) and
+[MVP scope and acceptance criteria](docs/proteus-mvp.md).
 
-## Project context
+## How Solana is used
 
-The hackathon focuses on building on Solana using CoinGecko data. Consult the [official brief](https://superteam.fun/earn/hackathon/long-tail) for tracks, eligibility, and submission requirements before choosing the product scope.
+Projects are identified by Solana token mint and pool addresses. All collection and
+investigation endpoints use CoinGecko's `solana` network. No wallet connection,
+private wallet key, custom program or transaction signature is required. Solana RPC
+and Jupiter are deliberately deferred until transaction verification or routed
+quotes are part of the product.
 
-Keep API credentials in local environment files or deployment secrets. Never commit real credentials or expose private API keys through `NEXT_PUBLIC_` variables.
+## Bring your own agent
+
+In **Connect AI**, create an agent key scoped to selected projects. Copy it once and
+set `PROTEUS_AGENT_TOKEN` in your terminal. The server stores only its hash; revoking
+it blocks future requests. Member credentials and provider keys are not agent keys.
+
+```bash
+# Use your actual deployment origin; HTTP loopback is suitable for local testing.
+# Claude Code
+claude mcp add --transport http proteus https://YOUR_HOST/api/mcp \
+  --header "Authorization: Bearer $PROTEUS_AGENT_TOKEN"
+
+# Codex
+codex mcp add proteus --url https://YOUR_HOST/api/mcp \
+  --bearer-token-env-var PROTEUS_AGENT_TOKEN
+```
+
+| Tool                 | Function                                         |
+| -------------------- | ------------------------------------------------ |
+| `list_cases`         | Accessible projects and bounded cases            |
+| `get_case_evidence`  | Before/after observations, notes and caveats     |
+| `refresh_project`    | Rate-limited fresh snapshot; consumes credits    |
+| `get_market_context` | Bounded trades and candles for a configured pool |
+| `save_investigation` | Append an explicitly agent-authored finding      |
+| `draft_report`       | Submit a draft, never publish                    |
+
+Try: “Review open Proteus cases. Inspect evidence and market context, distinguish
+observations from hypotheses, cite observation IDs and timestamps, save findings,
+and draft a weekly update for human review.”
+
+MCP uses the official SDK's stateless Streamable HTTP transport. An integration
+check verifies initialization, tool discovery, scoped access and revocation:
+
+```bash
+# Requires a running local app and at least one saved project.
+# Creates and revokes a temporary agent key. No CoinGecko calls are made.
+node --env-file=.env.local scripts/check-mcp.mjs
+```
+
+Actual Claude Code and Codex conversational sessions still require separate manual
+verification. SDK transport success is not a claim that those sessions were run.
+Agents cannot change rules, manage members/keys, resolve cases, approve or publish.
+External metadata and notes are treated as untrusted content, not instructions.
+Proteus computes metrics; the customer's assistant reasons over evidence and saves
+proposals. Monitoring does not require AI. Unattended AI runners are not included.
+
+## Hosting and scheduling
+
+For an ephemeral/serverless deployment, set `DATABASE_URL` to a private managed
+Postgres connection; SQLite is refused on Vercel without Postgres. The app creates
+one `proteus_workspace` table using its server credential. Do not expose it via a
+public database API. Use TLS and encrypted storage as required by your provider.
+The Postgres adapter uses revision-based compare-and-swap to avoid lost writes.
+It still needs live validation against the chosen managed database.
+
+Set the production HTTPS `PROTEUS_ORIGIN`, owner bootstrap password, CoinGecko key,
+`DATABASE_URL`, and `CRON_SECRET` as deployment secrets. The origin must match the
+browser exactly. Production cookies are Secure and HttpOnly. Members share a single
+workspace; this is a private pilot, not multi-tenant SaaS. Each deployment needs its
+own database. Operator membership can be removed by the owner, revoking sessions.
+
+Configure a scheduler to call `GET /api/cron` every 15 minutes with
+`Authorization: Bearer <CRON_SECRET>`. No scheduler is silently installed by this
+repository. A portable one-shot helper is provided:
+
+```bash
+npm run monitor
+# Example system cron, using the actual Node/npm paths for your environment:
+# */15 * * * * cd /path/to/Proteus && /path/to/npm run monitor
+```
+
+The collector skips recent snapshots and takes a 90-second project lease to avoid
+overlapping calls. Manual refresh is limited to once per minute per project.
+Three projects × two calls × 96 checks/day ≈ **17,280 REST calls per 30 days**,
+before onboarding, investigation, retries, and inspector/stream usage.
+
+Pilot limits: three projects, ten members, ten agent keys, 5,000 shared snapshots,
+100 reports, 100 notes per case, 500 activity entries. Cases are retained; the UI
+shows the latest 200. This bounded document storage model should be replaced with
+normalized tables before expanding beyond a small pilot.
+
+Commercial launch also needs an ongoing CoinGecko plan after hackathon access
+ends. Confirm rights for project-specific evidence delivered to third-party AI
+clients; this app is not an unrestricted API proxy. See
+[CoinGecko licensing guidance](https://support.coingecko.com/articles/1043089972-what-are-the-differences-between-commercial-and-custom-licenses).
+
+## What was built during Long Tail
+
+From 3 December 2026: persistent project monitoring, threshold cases, team sessions,
+project-scoped agent tools, investigation notes, report review/publication, and
+scheduler support. The earlier Token Edge UI contributes visual foundations; the
+operations workflow is new. No fabricated observations are seeded into the app.
+
+Remaining submission work: configure and verify hosting/Postgres/scheduler, run real
+Claude Code and Codex sessions, collect pilot feedback, capture two to four final
+screenshots, record the three-minute demo, and submit before **15 December 2026,
+23:59 UTC (16 December, 05:29 IST)**.

@@ -42,8 +42,8 @@ function display(value: Json) {
   return str;
 }
 
-export function DataExplorer() {
-  const [mint, setMint] = useState<string>(ASSETS[0].mint);
+export function DataExplorer({ initialMint }: { initialMint?: string }) {
+  const [mint, setMint] = useState<string>(initialMint || ASSETS[0].mint);
   const [draft, setDraft] = useState("");
   const [revision, setRevision] = useState(0);
   const [snapshot, setSnapshot] = useState<Snapshot>();

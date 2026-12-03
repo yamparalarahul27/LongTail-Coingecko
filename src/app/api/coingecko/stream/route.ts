@@ -1,3 +1,4 @@
+import { actorFor, errorResponse } from "@/lib/ops/auth";
 import WebSocket from "ws";
 import { CHANNELS, validMint } from "@/lib/explorer";
 export const runtime = "nodejs";
@@ -5,6 +6,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 180;
 
 export async function GET(request: Request) {
+  try { await actorFor(request); } catch (error) { return errorResponse(error); }
   const params = new URL(request.url).searchParams;
   const channel = CHANNELS.find(c => c.id === params.get("channel"));
   const mint = params.get("mint") ?? "";

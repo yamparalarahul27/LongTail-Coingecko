@@ -6,8 +6,8 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
-  title: "Proteus · CoinGecko explorer",
-  description: "A compact inspector for CoinGecko asset data and WebSocket streams.",
+  title: "Proteus · Market operations",
+  description: "Solana market operations, evidence-backed investigations, and team reporting with your own AI tools.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

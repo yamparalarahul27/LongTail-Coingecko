@@ -1,9 +1,11 @@
+import { actorFor, errorResponse } from "@/lib/ops/auth";
 import { getResource } from "@/lib/coingecko";
 import { object, validMint, type Resource } from "@/lib/explorer";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
+  try { await actorFor(request); } catch (error) { return errorResponse(error); }
   const mint = new URL(request.url).searchParams.get("mint") ?? "";
   if (!validMint(mint)) return Response.json({ error: "Enter a valid Solana mint address." }, { status: 400 });
   const path = `/onchain/networks/solana/tokens/${mint}`;
