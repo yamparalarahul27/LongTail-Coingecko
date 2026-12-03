@@ -1,57 +1,40 @@
-# Proteus — Component Collection
+# Long Tail
 
-A gallery of UI components, interaction experiments, and visual effects by
-Yamparala Rahul, built with [Next.js](https://nextjs.org) (App Router),
-React 19, Tailwind CSS 4, and React Three Fiber for the WebGL pieces.
+A clean Next.js starter for a Solana project in the [CoinGecko API × Superteam Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail).
 
-Every component lives on its own route (buttons, inputs, charts, shaders,
-scroll effects, …), and the homepage lists them all with search, category
-filters, and last-updated dates derived from git history.
+The product concept and hackathon track are still to be defined. CoinGecko data, Solana integrations, and wallet connections are not implemented yet.
 
-## Getting started
+## Development
+
+Requires Node.js 20.9 or newer and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The dev server runs on [http://localhost:3001](http://localhost:3001).
-
-Other scripts:
+Open [localhost:3001](http://localhost:3001).
 
 ```bash
-npm run lint    # ESLint
-npm run build   # production build (also runs TypeScript checks)
-npm run start   # serve the production build
+npm run lint       # ESLint
+npm run typecheck  # Generate Next.js route types and check TypeScript
+npm run build      # Production build
+npm run start      # Serve the production build on port 3001
 ```
 
-## Project layout
+## Structure
 
-```
-src/
-  app/                  one route per component demo, plus the homepage
-    api/component-source/  serves a component's source for the "view code" dock action
-  components/           the reusable component implementations (+ CSS modules)
-  lib/
-    componentRegistry.ts  single source of truth for every component
-public/               static assets (icons, reference images, Proteus assets)
-```
+- `src/app/page.tsx` — starter homepage
+- `src/app/layout.tsx` — root layout and project metadata
+- `src/app/globals.css` — global styles and Tailwind CSS
+- `.github/workflows/ci.yml` — lint, typecheck, and production build checks
 
-## Adding a component
+Stack: Next.js App Router, React, TypeScript, and Tailwind CSS 4.
 
-1. Build the component in `src/components/` (or inline in its page) and add a
-   demo page at `src/app/<route>/page.tsx`, typically wrapped in
-   `ComponentShell` so it gets the floating dock and code/prompt sheets.
-2. Add one entry to `src/lib/componentRegistry.ts` with the route, title,
-   description, card color, category, status, and the source files that make
-   up the component.
+## Project context
 
-The homepage card, dock navigation entry, and "view source" support are all
-derived from that single registry entry — nothing else to update.
+The hackathon focuses on building on Solana using CoinGecko data. Consult the [official brief](https://superteam.fun/earn/hackathon/long-tail) for tracks, eligibility, and submission requirements before choosing the product scope.
 
-## Deployment
+Keep API credentials in local environment files or deployment secrets. Never commit real credentials or expose private API keys through `NEXT_PUBLIC_` variables.
 
-The site deploys as a standard Next.js app (e.g. on
-[Vercel](https://vercel.com)). `next.config.ts` includes the component source
-files in the `/api/component-source` function bundle so the "view code"
-feature works in serverless deployments.
+The inherited Proteus component gallery, assets, demos, and gallery-specific dependencies have been removed. Git history is retained.

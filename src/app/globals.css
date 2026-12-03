@@ -1,136 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3f4f6;
-  --foreground: #1f2937;
-  --proteus-border: #e5e7eb;
-  --proteus-card-border: #f3f4f6;
-  --proteus-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-  --text-secondary: #6b7280;
-  --border-color: #e5e7eb;
-  --accent: #e11d48;
-
-  /* Shared brand / product accents */
-  --accent-purple: #8162ff;
-  --accent-purple-strong: #5d3ae9;
-
-  /* Trading / data semantics */
-  --gain-bg: #dcfce7;
-  --gain-border: #bae6d4;
-  --gain-text: #166534;
-  --loss-bg: #fee2e2;
-  --loss-border: #fecaca;
-  --loss-text: #991b1b;
-  --muted-day-bg: #f6f8fb;
-  --muted-day-border: #edf0f5;
-  --muted-day-text: #c0c6d4;
-
-  /* Shell surfaces */
-  --surface: #ffffff;
-  --surface-muted: #f8fafc;
-  --shell-dark-bg: #0f1117;
-  --shell-dark-border: #242834;
-  --shell-dark-panel: #1f2126;
-  --shell-dark-text: #e4e7ee;
-  --shell-dark-muted: #aab1be;
-
-  /* Shared glossy CTA recipe (tint per component) */
-  --glossy-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  --glossy-inset-shade: inset 0 -1px 0 rgba(15, 23, 42, 0.12);
-  --glossy-soft-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
-  --glossy-focus-ring: #60a5fa;
+  color-scheme: dark;
+  background: #101411;
+  color: #eef4ef;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-}
-
-html {
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: #d1d5db transparent;
-}
-
-/* Webkit scrollbar — light theme default */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #d1d5db transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 3px;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
-}
-
-/* Dark theme scrollbar */
-.theme-dark,
-.theme-dark * {
-  scrollbar-color: #333 transparent;
-}
-
-.theme-dark ::-webkit-scrollbar-thumb {
-  background: #444;
-}
-
-.theme-dark ::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
-}
-
-button {
-  cursor: pointer;
-}
-
-.font-brand {
-  font-family: var(--font-brand), sans-serif;
-}
-
-.font-roboto {
-  font-family: var(--font-roboto), sans-serif;
-}
-
-.font-pixel {
-  font-family: var(--font-pixel), "Courier New", monospace;
-  letter-spacing: 0.05em;
-}
-
-.proteus-panel {
-  background: var(--surface);
-  border: 1px solid var(--proteus-card-border);
-  box-shadow: var(--proteus-shadow);
-}
-
-/* Shared raised/glossy surface used by light CTA skins */
-.proteus-glossy-surface {
-  box-shadow: var(--glossy-inset-highlight), var(--glossy-inset-shade),
-    var(--glossy-soft-shadow);
-}
-
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
+body { margin: 0; }
+main { max-width: 48rem; margin: 0 auto; padding: clamp(4rem, 15vh, 10rem) 1.5rem; }
+h1 { margin: 1rem 0; font-size: clamp(3rem, 10vw, 6rem); line-height: 1; letter-spacing: -0.05em; }
+p { line-height: 1.6; color: #b5c2b8; }
+.eyebrow { font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; }
+a { display: inline-block; margin-top: 1.5rem; color: #b8ee88; text-underline-offset: 0.3em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
