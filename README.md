@@ -63,7 +63,9 @@ The light palette, geometric logo, and pixel wordmark font were recovered from
 the [pre-dark-theme Token Edge source](https://github.com/yamparalarahul27/CIDS/commit/789f3ef).
 Typography uses Geist Sans for UI, Geist Mono for data, and Geist Pixel Square
 for the wordmark. The interface uses a 4px spacing basis, fine borders, compact
-rows, a 13px base text size and an 18px asset heading.
+rows, a 14px minimum text size (including metadata) and an 18px asset heading.
+Controls use Phosphor icons with consistent regular weight and 40px minimum
+button heights; the mint input uses 16px text on mobile.
 
 The stream route requires a Node.js runtime with outbound WebSocket support and
 an HTTP host that supports streaming responses for the configured duration.

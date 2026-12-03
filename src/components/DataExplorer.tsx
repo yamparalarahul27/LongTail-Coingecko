@@ -1,5 +1,15 @@
 "use client";
 
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlass";
+import { ArrowsClockwiseIcon } from "@phosphor-icons/react/dist/csr/ArrowsClockwise";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/csr/ArrowRight";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
+import { CodeIcon } from "@phosphor-icons/react/dist/csr/Code";
+import { PlayIcon } from "@phosphor-icons/react/dist/csr/Play";
+import { PauseIcon } from "@phosphor-icons/react/dist/csr/Pause";
+import { CopySimpleIcon } from "@phosphor-icons/react/dist/csr/CopySimple";
+import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -8,9 +18,10 @@ import { ASSETS, CHANNELS, WS_FIELDS, attributes, flatten, object, validMint, ty
 type StreamState = "idle" | "connecting" | "waiting" | "live" | "stopped" | "error";
 type StreamEvent = { payload: Json; receivedAt: string; count: number };
 
-function Icon({ name }: { name: "search" | "refresh" | "arrow" | "code" | "play" | "stop" | "copy" }) {
-  const paths = { search: "m10.5 10.5 3 3 M11.5 6.5a5 5 0 1 1-10 0 5 5 0 0 1 10 0", refresh: "M13 5a5.5 5.5 0 1 0 .3 5 M13 1v4H9", arrow: "M3 7.5h9 M8 3.5l4 4-4 4", code: "m5 3-4 4 4 4 m5-8 4 4-4 4 M9 1 6 13", play: "m4 2 9 5-9 5Z", stop: "M4 3h7v8H4Z", copy: "M5 4V1h8v9h-3 M2 4h8v9H2Z" };
-  return <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
+const icons = { search: MagnifyingGlassIcon, refresh: ArrowsClockwiseIcon, arrow: ArrowRightIcon, code: CodeIcon, play: PlayIcon, stop: PauseIcon, copy: CopySimpleIcon };
+function Icon({ name }: { name: keyof typeof icons }) {
+  const Component = icons[name];
+  return <Component size={18} weight="regular" aria-hidden="true" />;
 }
 
 function time(value?: string) { return value ? new Date(value).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) : "—"; }
@@ -131,7 +142,7 @@ export function DataExplorer() {
     <div className="app-shell">
       <header className="app-header"><div className="header-inner">
         <Link href="/" className="wordmark"><Image src="/brand/tokenedge.svg" alt="" width={22} height={22} /><span>Proteus</span><span className="header-divider" /><span className="header-label">Data explorer</span></Link>
-        <div className="header-links"><span className="network"><span className="solana-mark"><i /><i /><i /></span>Solana</span><a href="https://github.com/yamparalarahul27/LongTail-Coingecko/blob/main/docs/coingecko-api-findings.md" target="_blank" rel="noreferrer">API findings ↗</a></div>
+        <div className="header-links"><span className="network"><span className="solana-mark"><i /><i /><i /></span>Solana</span><a href="https://github.com/yamparalarahul27/LongTail-Coingecko/blob/main/docs/coingecko-api-findings.md" target="_blank" rel="noreferrer" className="external-link">API findings <ArrowUpRightIcon size={16} aria-hidden="true" /></a></div>
       </div></header>
 
       <main className="workspace">
@@ -145,7 +156,7 @@ export function DataExplorer() {
 
         <section className="asset-strip" aria-label="Selected asset">
           <div className={`asset-emblem ${symbol === "SOL" ? "sol-emblem" : ""}`}>{symbol === "SOL" ? <span className="solana-mark"><i /><i /><i /></span> : String(symbol).slice(0, 1)}</div>
-          <div className="asset-identity"><div className="asset-name"><h1>{title}</h1><span className="asset-symbol">{symbol}</span>{info.gt_verified === true && <span className="verified" title="GT Verified">✓ Verified</span>}</div><code title={mint}>{short(mint)}</code></div>
+          <div className="asset-identity"><div className="asset-name"><h1>{title}</h1><span className="asset-symbol">{symbol}</span>{info.gt_verified === true && <span className="verified" title="GT Verified"><CheckCircleIcon size={16} aria-hidden="true" /> Verified</span>}</div><code title={mint}>{short(mint)}</code></div>
           <div className="asset-price"><span className="micro-label">Snapshot price</span><strong>{price != null ? `$${display(price)}` : "—"}</strong></div>
           <div className="asset-state"><span className={`status-dot ${loading ? "pending-dot" : ""}`} /><span>{loading ? "Fetching snapshot" : snapshot ? `${snapshot.resources.filter(r => r.status === 200).length} / 8 sources returned` : "No snapshot"}</span></div>
         </section>
@@ -156,7 +167,7 @@ export function DataExplorer() {
           <aside className="source-sidebar" aria-label={mode === "rest" ? "REST sources" : "Streaming channels"}>
             <div className="sidebar-label">{mode === "rest" ? "Sources" : "Channels"}</div>
             {mode === "rest" ? (snapshot?.resources ?? ["Token market", "Token information", "Pools", "Top holders", "Holder history", "Top traders", "Pool candles", "Pool trades"].map((label, i) => ({ id: ["token", "info", "pools", "holders", "history", "traders", "candles", "trades"][i], label, status: 0, data: null }))).map(r => <button className="source-button" key={r.id} aria-pressed={resourceId === r.id} onClick={() => { setResourceId(r.id); setQuery(""); setLimit(60); setShowRaw(false); }}><span className={`source-indicator ${r.status === 200 ? "ok" : r.status > 0 ? "failed" : ""}`} /><span>{r.label}</span><span className="source-count">{r.status === 200 ? flatten(r.data).length : r.status || "—"}</span></button>) : CHANNELS.map(c => <button className="source-button" key={c.id} aria-pressed={channelId === c.id} onClick={() => chooseChannel(c.id)}><span className="channel-code">{c.id}</span><span>{c.name}</span><span className="source-count">{Object.keys(WS_FIELDS[c.id]).length}</span></button>)}
-            <div className="sidebar-bottom"><span className="micro-label">Network</span><span>Solana mainnet</span><span className="micro-label">Provider</span><a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Data by CoinGecko API ↗</a></div>
+            <div className="sidebar-bottom"><span className="micro-label">Network</span><span>Solana mainnet</span><span className="micro-label">Provider</span><a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer" className="external-link">CoinGecko API <ArrowUpRightIcon size={16} aria-hidden="true" /></a></div>
           </aside>
 
           <section className="data-panel" aria-label="Asset data table" aria-busy={mode === "rest" && loading}>
