@@ -132,8 +132,31 @@ check verifies initialization, tool discovery, scoped access and revocation:
 node --env-file=.env.local scripts/check-mcp.mjs
 ```
 
-Actual Claude Code and Codex conversational sessions still require separate manual
-verification. SDK transport success is not a claim that those sessions were run.
+A real local Codex session was also verified end to end: `list_cases` →
+`get_case_evidence` → `save_investigation` → `draft_report`. It saved an investigation
+and report with evidence references, while leaving the case open and the report
+unapproved and publicly inaccessible. This used an isolated, clearly labeled
+simulated case; it did not modify pilot data or consume CoinGecko credits.
+
+Reproduce it with a built app and an authenticated Codex CLI:
+
+```bash
+npm run build -- --webpack
+node scripts/check-codex-workflow.mjs
+```
+
+The test starts a separate server on port 3002, uses temporary project-scoped
+credentials, verifies stored output and the authenticated review queue, and stops
+and removes its isolated workspace afterward. It uses Codex model usage. Read the
+[recorded checks](docs/evidence/codex-workflow-local.json) and
+[generated report draft](docs/evidence/codex-report-draft.md).
+
+Noninteractive Codex requires explicit approval for the two write tools. The test
+sets per-invocation `approval_mode="approve"` only for `save_investigation` and
+`draft_report`, following the [Codex MCP configuration reference](https://learn.chatgpt.com/docs/extend/mcp).
+It does not change global configuration or enable publication. Interactive users
+can approve draft-writing tool calls when prompted. Claude Code sessions remain
+unverified.
 Agents cannot change rules, manage members/keys, resolve cases, approve or publish.
 External metadata and notes are treated as untrusted content, not instructions.
 Proteus computes metrics; the customer's assistant reasons over evidence and saves
@@ -186,7 +209,7 @@ project-scoped agent tools, investigation notes, report review/publication, and
 scheduler support. The earlier Token Edge UI contributes visual foundations; the
 operations workflow is new. No fabricated observations are seeded into the app.
 
-Remaining submission work: configure and verify hosting/Postgres/scheduler, run real
-Claude Code and Codex sessions, collect pilot feedback, capture two to four final
+Remaining submission work: configure and verify hosting/Postgres/scheduler, run a real
+Claude Code session, collect pilot feedback, capture two to four final
 screenshots, record the three-minute demo, and submit before **15 December 2026,
 23:59 UTC (16 December, 05:29 IST)**.

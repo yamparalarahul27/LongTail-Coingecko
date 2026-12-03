@@ -7,17 +7,17 @@ Proteus owns observations, deterministic checks, shared state and approvals.
 
 ## Implemented scope
 
-| Feature                                                         | Data/infrastructure                                    | Status                                          |
-| --------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------- |
-| Up to three token projects, explicit pool and thresholds        | CoinGecko token-pool discovery                         | Implemented; live SOL onboarding checked        |
-| Persistent reference price, selected-pool reserves and activity | CoinGecko token + pool REST, SQLite/Postgres adapter   | SQLite verified; hosted Postgres pending        |
-| Reserve-decline and absolute-price rules                        | Deterministic code, adjacent snapshots ≤1h apart       | Unit-tested; no fabricated live incidents       |
-| Case inbox, ownership, statuses, notes, saved evidence          | Proteus database                                       | Implemented; permission and deduplication tests |
-| Six agent tools; project-scoped, revocable keys                 | Official MCP SDK, customer's assistant                 | Transport verified with official client SDK     |
-| Human-reviewed reports; public immutable publication            | Proteus UI and database                                | Browser workflow verified locally               |
-| Team accounts and activity record                               | Password hashes, HttpOnly sessions, server role checks | Implemented; private single-workspace pilot     |
-| Fifteen-minute collection hook                                  | Authenticated cron endpoint and portable helper        | Implemented; external scheduler not provisioned |
-| Raw REST/WebSocket inspector                                    | Existing CoinGecko integration                         | Retained behind sign-in                         |
+| Feature                                                         | Data/infrastructure                                    | Status                                               |
+| --------------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------- |
+| Up to three token projects, explicit pool and thresholds        | CoinGecko token-pool discovery                         | Implemented; live SOL onboarding checked             |
+| Persistent reference price, selected-pool reserves and activity | CoinGecko token + pool REST, SQLite/Postgres adapter   | SQLite verified; hosted Postgres pending             |
+| Reserve-decline and absolute-price rules                        | Deterministic code, adjacent snapshots ≤1h apart       | Unit-tested; no fabricated live incidents            |
+| Case inbox, ownership, statuses, notes, saved evidence          | Proteus database                                       | Implemented; permission and deduplication tests      |
+| Six agent tools; project-scoped, revocable keys                 | Official MCP SDK, customer's assistant                 | SDK transport + real Codex fixture workflow verified |
+| Human-reviewed reports; public immutable publication            | Proteus UI and database                                | Browser workflow verified locally                    |
+| Team accounts and activity record                               | Password hashes, HttpOnly sessions, server role checks | Implemented; private single-workspace pilot          |
+| Fifteen-minute collection hook                                  | Authenticated cron endpoint and portable helper        | Implemented; external scheduler not provisioned      |
+| Raw REST/WebSocket inspector                                    | Existing CoinGecko integration                         | Retained behind sign-in                              |
 
 ## Acceptance criteria
 
@@ -42,7 +42,7 @@ Proteus owns observations, deterministic checks, shared state and approvals.
 | -------------- | ------------------------------------------------------------------------ |
 | 3–5 Dec        | Review the working local foundation; choose managed Postgres and hosting |
 | 6–7 Dec        | Hosted persistence and fifteen-minute scheduler verified                 |
-| 8–9 Dec        | Run actual Claude Code and Codex investigations; improve onboarding      |
+| 8–9 Dec        | Codex fixture passed; run Claude Code and real-market investigations     |
 | 10–11 Dec      | Have a real operator prepare and approve a report                        |
 | 12–13 Dec      | Pilot feedback, errors, permissions and deployment hardening             |
 | 14 Dec         | Final screenshots, README verification and ≤3-minute video               |
